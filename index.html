@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Pravallika 🤍🫧 | Cute Zero Ultra Edition</title>
+  
+  <!-- Cute Google Fonts: Fredoka (bubbly display), Quicksand (soft rounded UI), Caveat (sweet handwritten accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-pastel-start: #eef7ff;
+      --bg-pastel-mid: #f7f4ff;
+      --bg-pastel-end: #fff1f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(155deg, #e0f2fe 0%, #f3e8ff 48%, #ffe4e6 100%);
+      color: #334155;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 1.2s ease;
+    }
+
+    body.celebration-mode {
+      background: linear-gradient(155deg, #ffffff 0%, #e0f2fe 38%, #fce7f3 75%, #f3e8ff 100%);
+    }
+
+    .font-bubbly {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Fullscreen Particle Canvas */
+    #kawaii-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Soft Floating Pastel Clouds in Background */
+    .cloud-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      filter: blur(1px);
+      animation: driftCloud 26s linear infinite;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-120px); }
+      100% { transform: translateX(calc(100vw + 140px)); }
+    }
+
+    /* Kawaii Can Stage & Physics */
+    .can-stage {
+      position: relative;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      perspective: 900px;
+    }
+
+    #can-tilt-layer {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .can-stage:active {
+      transform: scale(0.94);
+    }
+
+    /* Holographic Frost Prism Glint across Can */
+    @keyframes holoSweep {
+      0%, 100% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      45% { opacity: 0.55; }
+      60% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+    }
+    .holo-sheen {
+      animation: holoSweep 4.5s ease-in-out infinite;
+    }
+
+    /* Expanding Ice Shockwave Ring on BOOM */
+    .shockwave-ring {
+      position: fixed;
+      border-radius: 9999px;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 35px rgba(125, 211, 252, 0.9), inset 0 0 25px rgba(244, 114, 182, 0.6);
+      pointer-events: none;
+      z-index: 44;
+      transform: translate(-50%, -50%) scale(0.1);
+      animation: shockwaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockwaveExpand {
+      0% { width: 40px; height: 40px; opacity: 1; border-width: 8px; }
+      100% { width: 160vmax; height: 160vmax; opacity: 0; border-width: 1px; }
+    }
+
+    /* Top Bubbly Fizz Foam Curtain on Celebration */
+    #fizz-curtain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 5;
+      transform: translateY(-100%);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.celebration-mode #fizz-curtain {
+      transform: translateY(0%);
+    }
+
+    /* Floating Ambient Kawaii Balloons */
+    .kawaii-balloon {
+      position: fixed;
+      bottom: -110px;
+      pointer-events: none;
+      z-index: 4;
+      animation: balloonRise linear forwards;
+    }
+    @keyframes balloonRise {
+      0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      50% { transform: translateY(-55vh) translateX(18px) rotate(5deg); }
+      90% { opacity: 0.85; }
+      100% { transform: translateY(-120vh) translateX(-14px) rotate(-4deg); opacity: 0; }
+    }
+
+    .can-idle-bob {
+      animation: kawaiiBob 3s ease-in-out infinite;
+    }
+
+    @keyframes kawaiiBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Cute Wiggle / Shake Animations */
+    @keyframes kawaiiShakeSoft {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.06, 0.94) rotate(-6deg) translateX(-6px); }
+      40% { transform: scale(0.95, 1.05) rotate(6deg) translateX(6px); }
+      60% { transform: scale(1.04, 0.96) rotate(-4deg) translateX(-4px); }
+      80% { transform: scale(0.98, 1.02) rotate(4deg) translateX(4px); }
+    }
+
+    @keyframes kawaiiShakeSuper {
+      0%, 100% { transform: scale(1.04) rotate(0deg); }
+      15% { transform: scale(1.12, 0.9) rotate(-10deg) translate(-10px, -4px); }
+      30% { transform: scale(0.92, 1.1) rotate(10deg) translate(10px, 3px); }
+      45% { transform: scale(1.1, 0.92) rotate(-9deg) translate(-9px, 3px); }
+      60% { transform: scale(0.94, 1.08) rotate(9deg) translate(9px, -4px); }
+      75% { transform: scale(1.06, 0.96) rotate(-6deg) translate(-6px, -2px); }
+      90% { transform: scale(0.98, 1.04) rotate(6deg) translate(6px, 2px); }
+    }
+
+    .shake-soft {
+      animation: kawaiiShakeSoft 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .shake-super {
+      animation: kawaiiShakeSuper 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Pop Recoil */
+    @keyframes kawaiiPopJump {
+      0% { transform: scale(1.15) translateY(0); }
+      30% { transform: scale(0.88, 1.12) translateY(-22px) rotate(-4deg); }
+      60% { transform: scale(1.08, 0.93) translateY(4px) rotate(3deg); }
+      80% { transform: scale(0.97, 1.03) translateY(-4px) rotate(-1deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    .can-pop-jump {
+      animation: kawaiiPopJump 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Blinking Eyes */
+    .eye-blink {
+      transform-origin: center;
+      animation: cuteBlink 4.2s infinite;
+    }
+
+    @keyframes cuteBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* Little Arms Wiggle */
+    .arm-left {
+      transform-origin: 48px 215px;
+      animation: waveLeft 2.4s ease-in-out infinite;
+    }
+    .arm-right {
+      transform-origin: 192px 215px;
+      animation: waveRight 2.4s ease-in-out infinite;
+    }
+
+    @keyframes waveLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes waveRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-14deg); }
+    }
+
+    /* Pull Tab Flip */
+    #can-tab-group {
+      transform-origin: 120px 58px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tab-opened #can-tab-group {
+      transform: rotate(-45deg) translate(-8px, -10px);
+    }
+
+    /* Companion Buddies Floating */
+    .buddy-float-1 {
+      animation: buddyFloat1 3.4s ease-in-out infinite;
+    }
+    .buddy-float-2 {
+      animation: buddyFloat2 3.9s ease-in-out infinite;
+    }
+    @keyframes buddyFloat1 {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-9px) rotate(4deg); }
+    }
+    @keyframes buddyFloat2 {
+      0%, 100% { transform: translateY(0px) rotate(6deg); }
+      50% { transform: translateY(-11px) rotate(-5deg); }
+    }
+
+    /* Comic Pop-up Sound Bubble */
+    .comic-pop {
+      position: absolute;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #0284c7;
+      border: 2px solid #bae6fd;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.2);
+      white-space: nowrap;
+      z-index: 35;
+      animation: comicFloatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes comicFloatUp {
+      0% { opacity: 0; transform: scale(0.4) translateY(10px) rotate(-8deg); }
+      25% { opacity: 1; transform: scale(1.12) translateY(-8px) rotate(4deg); }
+      100% { opacity: 0; transform: scale(0.95) translateY(-48px) rotate(-2deg); }
+    }
+
+    /* Bouncy Birthday Letters */
+    .bouncy-title span {
+      display: inline-block;
+      animation: letterBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes letterBounce {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-7px); }
+    }
+
+    /* Reveal Sections */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Kawaii Frosted Card */
+    .kawaii-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2.5px solid #ffffff;
+      box-shadow:
+        0 20px 45px -12px rgba(148, 163, 184, 0.28),
+        0 0 0 4px rgba(186, 230, 253, 0.35);
+    }
+
+    /* Candle Flame Animation */
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.12, 0.94) rotate(4deg); }
+    }
+
+    /* Interactive Pop Bubble Card */
+    .fizz-bubble-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .fizz-bubble-card:active {
+      transform: scale(0.95);
+    }
+    .fizz-bubble-card.popped {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 55%, #fdf2f8 100%);
+      border-color: #7dd3fc;
+      box-shadow: 0 12px 26px -8px rgba(14, 165, 233, 0.25);
+    }
+
+    /* Cute Envelope Seal Pulse */
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(244, 114, 182, 0); }
+    }
+    .seal-pulse {
+      animation: sealPulse 2.2s infinite;
+    }
+
+    /* Custom Cute Range Slider */
+    input[type="range"].kawaii-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #bae6fd 0%, #fbcfe8 50%, #f472b6 100%);
+      outline: none;
+    }
+    input[type="range"].kawaii-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #ec4899;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].kawaii-slider::-webkit-slider-thumb:active {
+      transform: scale(1.2);
+    }
+
+    /* Cute Side-Popping Mini White Monster Can (Appears for 1s on 2s idle!) */
+    #side-monster-widget {
+      position: fixed;
+      bottom: 22px;
+      right: -130px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transform: rotate(-18deg) scale(0.85);
+      transition: right 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+    }
+
+    #side-monster-widget.monster-peek-active {
+      right: 14px;
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotate(-8deg) scale(1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-slate-900">
+
+  <!-- Top Icy Fizz Foam Curtain (Slides down on BOOM!) -->
+  <div id="fizz-curtain" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" fill="none" preserveAspectRatio="none" class="w-full h-14 sm:h-20 drop-shadow-[0_6px_12px_rgba(125,211,252,0.35)]">
+      <path d="M0 0H1440V52C1405 52 1390 88 1352 88C1314 88 1300 44 1260 44C1220 44 1205 104 1162 104C1119 104 1102 54 1060 54C1018 54 1002 92 960 92C918 92 900 42 855 42C810 42 795 112 748 112C701 112 685 48 640 48C595 48 580 95 536 95C492 95 478 40 434 40C390 40 375 102 330 102C285 102 270 50 225 50C180 50 165 92 120 92C75 92 55 46 0 64V0Z" fill="white" fill-opacity="0.92"/>
+      <circle cx="195" cy="72" r="7" fill="#e0f2fe"/>
+      <circle cx="536" cy="78" r="9" fill="#fce7f3"/>
+      <circle cx="748" cy="92" r="8" fill="#e0f2fe"/>
+      <circle cx="1162" cy="84" r="7" fill="#fce7f3"/>
+    </svg>
+  </div>
+
+  <!-- Full-Screen Kawaii Bubbles, Hearts & Sparkles Canvas -->
+  <canvas id="kawaii-canvas"></canvas>
+
+  <!-- Floating Pastel Background Clouds -->
+  <div class="cloud-float top-14 left-0" style="animation-duration: 32s;">
+    <svg width="110" height="52" viewBox="0 0 110 52" fill="none">
+      <path d="M26 44H84C96.1503 44 106 34.1503 106 22C106 10.742 97.542 1.459 86.634 0.156C82.46 -6.1 72.1 -4 67.5 3.5C61.8 -1.2 52.5 -0.5 47.8 5.4C41.2 3.8 34.2 7.5 31.8 13.8C20.4 14.8 11.5 24.3 11.5 36C11.5 40.4 18 44 26 44Z" fill="white" fill-opacity="0.85"/>
+    </svg>
+  </div>
+  <div class="cloud-float top-48 left-0" style="animation-duration: 40s; animation-delay: -14s;">
+    <svg width="86" height="40" viewBox="0 0 110 52" fill="none">
+      <path d="M26 44H84C96.1503 44 106 34.1503 106 22C106 10.742 97.542 1.459 86.634 0.156C82.46 -6.1 72.1 -4 67.5 3.5C61.8 -1.2 52.5 -0.5 47.8 5.4C41.2 3.8 34.2 7.5 31.8 13.8C20.4 14.8 11.5 24.3 11.5 36C11.5 40.4 18 44 26 44Z" fill="white" fill-opacity="0.75"/>
+    </svg>
+  </div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 min-h-screen w-full max-w-lg mx-auto px-4 pt-4 pb-16 flex flex-col items-center">
+
+    <!-- Top Cute Status Pill & Sound Toggle -->
+    <div class="w-full flex items-center justify-between mb-3 px-1">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white shadow-sm">
+        <span class="text-sm">❄️</span>
+        <span class="text-xs font-bold tracking-wide text-sky-700">Zero Ultra Cute Edition</span>
+      </div>
+
+      <button id="sound-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-white shadow-sm text-xs font-bold text-slate-600 transition active:scale-95" aria-label="Toggle sound effects">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">Sound On</span>
+      </button>
+    </div>
+
+    <!-- Stage 2 Header: Bouncy Birthday Reveal Banner + Mini Bento Stats -->
+    <header id="birthday-header" class="reveal-section text-center mb-3 w-full">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-100 via-white to-pink-100 border border-sky-200 text-sky-800 text-xs font-bold shadow-sm mb-2">
+        <span>🎀</span>
+        <span>Ice-Cold Fizz &amp; Sweetest Wishes</span>
+        <span>🎀</span>
+      </div>
+      <h1 id="bouncy-heading" class="font-bubbly text-3xl sm:text-5xl font-bold tracking-tight text-slate-800 drop-shadow-sm leading-tight">
+        HAPPY BIRTHDAY<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500">PRAVALLIKA! 🎂🤍</span>
+      </h1>
+
+      <!-- Cute 3-Card Mini Bento Stats -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4 max-w-md mx-auto">
+        <div class="rounded-2xl bg-white/85 backdrop-blur-md border-2 border-white p-2.5 shadow-sm">
+          <div class="text-lg sm:text-xl">🥤</div>
+          <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide mt-0.5">Fav Drink</p>
+          <p class="font-bubbly text-xs sm:text-sm font-bold text-sky-700 leading-tight mt-0.5">White Monster 🤍</p>
+        </div>
+        <div class="rounded-2xl bg-white/85 backdrop-blur-md border-2 border-white p-2.5 shadow-sm">
+          <div class="text-lg sm:text-xl">👑</div>
+          <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide mt-0.5">Today's Vibe</p>
+          <p class="font-bubbly text-xs sm:text-sm font-bold text-pink-600 leading-tight mt-0.5">Pure Sunshine ✨</p>
+        </div>
+        <div class="rounded-2xl bg-white/85 backdrop-blur-md border-2 border-white p-2.5 shadow-sm">
+          <div class="text-lg sm:text-xl">😊</div>
+          <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide mt-0.5">Smile Guarantee</p>
+          <p class="font-bubbly text-xs sm:text-sm font-bold text-indigo-600 leading-tight mt-0.5">1000% Always</p>
+        </div>
+      </div>
+
+      <!-- Instant Happy Boost Pill Button -->
+      <div class="mt-3 flex justify-center">
+        <button id="instant-smile-btn" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-100 via-white to-pink-100 hover:from-amber-200 hover:to-pink-200 border-2 border-white shadow-sm text-xs sm:text-sm font-bubbly font-bold text-slate-700 active:scale-95 transition-all">
+          <span>✨ Tap for an Instant Smile Boost</span>
+          <span>😊🤍</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Cute Speech Bubble Above Can -->
+    <div id="can-speech-bubble" class="relative mb-2 px-4 py-2 rounded-2xl bg-white/95 border-2 border-sky-200 shadow-md text-center max-w-xs transition-all duration-300">
+      <p id="speech-text" class="font-bubbly text-sm sm:text-base font-semibold text-slate-700">
+        Tap me to shake the fizz! 🫧❄️
+      </p>
+      <!-- Little Speech Triangle -->
+      <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-sky-200 rotate-45 mx-auto -mb-3.5 mt-1"></div>
+    </div>
+
+    <!-- Centerpiece Interactive Kawaii White Monster Mascot Stage -->
+    <section class="relative flex flex-col items-center justify-center my-1 w-full">
+      
+      <!-- Soft Pastel Glow Halo Behind Can -->
+      <div class="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-sky-200/60 via-white/80 to-pink-200/60 blur-2xl pointer-events-none"></div>
+
+      <!-- Left Companion Buddy: Cute Smiling Ice Cube -->
+      <div id="buddy-ice" class="buddy-float-1 absolute left-2 sm:left-8 top-12 z-20 cursor-pointer" title="Tap Ice Buddy!">
+        <svg width="64" height="64" viewBox="0 0 70 70" fill="none">
+          <rect x="10" y="12" width="50" height="50" rx="16" fill="url(#iceGrad)" stroke="#7dd3fc" stroke-width="2.5"/>
+          <path d="M18 20H32" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="27" cy="37" r="3" fill="#1e293b"/>
+          <circle cx="43" cy="37" r="3" fill="#1e293b"/>
+          <circle cx="26" cy="36" r="1" fill="white"/>
+          <circle cx="42" cy="36" r="1" fill="white"/>
+          <ellipse cx="22" cy="42" rx="3.5" ry="2" fill="#fda4af" opacity="0.8"/>
+          <ellipse cx="48" cy="42" rx="3.5" ry="2" fill="#fda4af" opacity="0.8"/>
+          <path d="M32 42C33.5 44.5 36.5 44.5 38 42" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="iceGrad" x1="10" y1="12" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Right Companion Buddy: Cute Sparkle Star -->
+      <div id="buddy-star" class="buddy-float-2 absolute right-2 sm:right-8 bottom-16 z-20 cursor-pointer" title="Tap Star Buddy!">
+        <svg width="66" height="66" viewBox="0 0 72 72" fill="none">
+          <path d="M36 6L44.2 23.8L63.5 26.2L49.3 39.5L53 58.8L36 49.4L19 58.8L22.7 39.5L8.5 26.2L27.8 23.8L36 6Z" fill="#fef08a" stroke="#facc15" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="30" cy="34" r="2.7" fill="#1e293b"/>
+          <circle cx="42" cy="34" r="2.7" fill="#1e293b"/>
+          <ellipse cx="25" cy="38" rx="3" ry="1.8" fill="#fda4af"/>
+          <ellipse cx="47" cy="38" rx="3" ry="1.8" fill="#fda4af"/>
+          <path d="M33.5 39C35 41 37 41 38.5 39" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Interactive Mascot Can Wrapper -->
+      <div id="can-wrapper" class="can-stage can-idle-bob relative z-20 flex flex-col items-center" role="button" tabindex="0" aria-label="Tap the cute White Monster can to shake it">
+        <div id="can-tilt-layer">
+        <svg id="kawaii-can-svg" width="240" height="410" viewBox="0 0 240 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-48 sm:w-56 h-auto drop-shadow-[0_18px_28px_rgba(14,165,233,0.22)]">
+          <defs>
+            <!-- Pearl Frost White Can Body -->
+            <linearGradient id="kawaiiWhiteCan" x1="45" y1="0" x2="195" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#dbeafe"/>
+              <stop offset="18%" stop-color="#f8fafc"/>
+              <stop offset="42%" stop-color="#ffffff"/>
+              <stop offset="78%" stop-color="#f1f5f9"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+
+            <!-- Silver Metallic Rim -->
+            <linearGradient id="kawaiiSilver" x1="45" y1="0" x2="195" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="30%" stop-color="#f1f5f9"/>
+              <stop offset="55%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+
+            <!-- Embossed Diamond Zero Ultra Pattern -->
+            <pattern id="kawaiiUltraGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M11 0L22 11L11 22L0 11Z" fill="none" stroke="#bae6fd" stroke-width="0.9" stroke-opacity="0.55"/>
+            </pattern>
+
+            <clipPath id="kawaiiCanClip">
+              <path d="M48 72 L192 72 L196 88 L196 356 L184 378 L56 378 L44 356 L44 88 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Cute Mini Birthday Party Hat on Top! -->
+          <g id="party-hat" transform="translate(132, 8) rotate(14)">
+            <path d="M22 0L44 48H0L22 0Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11 24H33" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6 36H38" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+            <!-- Fluffy Pom-Pom -->
+            <circle cx="22" cy="0" r="6.5" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+          </g>
+
+          <!-- Pull Tab (Flips open on BOOM) -->
+          <g id="can-tab-group">
+            <ellipse cx="112" cy="54" rx="20" ry="5.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+            <ellipse cx="112" cy="53" rx="12" ry="3" fill="#ffffff"/>
+          </g>
+
+          <!-- Top Aluminum Rim -->
+          <ellipse cx="120" cy="62" rx="70" ry="8.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M48 63 C48 70, 192 70, 192 63 L192 72 C192 79, 48 79, 48 72 Z" fill="url(#kawaiiSilver)" stroke="#94a3b8" stroke-width="1"/>
+
+          <!-- Cute Little Wiggling Arms -->
+          <g class="arm-left">
+            <path d="M46 215 C26 205, 18 190, 24 180 C28 174, 36 178, 36 185 C36 192, 42 198, 48 202" fill="#ffffff" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g class="arm-right">
+            <path d="M194 215 C214 205, 222 190, 216 180 C212 174, 204 178, 204 185 C204 192, 198 198, 192 202" fill="#ffffff" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Cute Little Feet -->
+          <ellipse cx="92" cy="386" rx="16" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <ellipse cx="148" cy="386" rx="16" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+
+          <!-- Main Can Cylinder -->
+          <g clip-path="url(#kawaiiCanClip)">
+            <rect x="42" y="70" width="156" height="310" fill="url(#kawaiiWhiteCan)"/>
+            <rect x="42" y="70" width="156" height="310" fill="url(#kawaiiUltraGrid)"/>
+
+            <!-- Top & Bottom Pastel Silver Bands -->
+            <rect x="42" y="80" width="156" height="10" fill="#e0f2fe"/>
+            <rect x="42" y="346" width="156" height="12" fill="#fce7f3"/>
+
+            <!-- Iconic Silver Monster 3-Claw Mark (Subtle & Cute above face) -->
+            <g opacity="0.85">
+              <path d="M84 102 C88 99, 94 101, 95 106 C93 122, 94 145, 96 170 C97 177, 94 182, 91 185 C90 174, 88 145, 87 116 C86 110, 82 106, 84 102 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+              <path d="M113 96 C117 93, 124 95, 125 101 C123 120, 124 148, 126 176 C127 184, 124 190, 120 194 C119 181, 117 148, 116 112 C115 105, 111 100, 113 96 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+              <path d="M142 103 C146 100, 152 102, 153 107 C151 123, 152 146, 154 170 C155 177, 152 182, 149 185 C148 174, 146 146, 145 117 C144 111, 140 107, 142 103 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+            </g>
+
+            <!-- ================= KAWAII EXPRESSIVE FACE ================= -->
+            <g id="kawaii-face" transform="translate(0, 12)">
+              <!-- Rosy Blush Cheeks (Always cute!) -->
+              <ellipse cx="78" cy="226" rx="11" ry="6.5" fill="#fda4af" opacity="0.75"/>
+              <ellipse cx="162" cy="226" rx="11" ry="6.5" fill="#fda4af" opacity="0.75"/>
+              <!-- Little blush stripes -->
+              <line x1="74" y1="224" x2="77" y2="228" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="80" y1="224" x2="83" y2="228" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="158" y1="224" x2="161" y2="228" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="164" y1="224" x2="167" y2="228" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- Face State 0: Default Cute Blinking Eyes & Cat Smile -->
+              <g id="face-state-0">
+                <g class="eye-blink">
+                  <circle cx="94" cy="212" r="8.5" fill="#1e293b"/>
+                  <circle cx="91" cy="209" r="3" fill="#ffffff"/>
+                  <circle cx="97" cy="214" r="1.4" fill="#ffffff"/>
+
+                  <circle cx="146" cy="212" r="8.5" fill="#1e293b"/>
+                  <circle cx="143" cy="209" r="3" fill="#ffffff"/>
+                  <circle cx="149" cy="214" r="1.4" fill="#ffffff"/>
+                </g>
+                <!-- Cute :3 cat mouth -->
+                <path d="M111 224 Q115.5 230 120 224 Q124.5 230 129 224" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Face State 1: Surprised 'o' Face -->
+              <g id="face-state-1" class="hidden">
+                <circle cx="94" cy="211" r="9.5" fill="#1e293b"/>
+                <circle cx="91" cy="208" r="3.5" fill="#ffffff"/>
+                <circle cx="146" cy="211" r="9.5" fill="#1e293b"/>
+                <circle cx="143" cy="208" r="3.5" fill="#ffffff"/>
+                <ellipse cx="120" cy="227" rx="5.5" ry="7" fill="#fb7185" stroke="#1e293b" stroke-width="2"/>
+              </g>
+
+              <!-- Face State 2: Dizzy Swirl Eyes (> <) -->
+              <g id="face-state-2" class="hidden">
+                <path d="M86 205 L98 212 L86 219" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M154 205 L142 212 L154 219" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M110 227 Q115 222 120 227 Q125 232 130 227" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Face State 3: Puffy Cheeks Holding Fizz -->
+              <g id="face-state-3" class="hidden">
+                <path d="M85 213 Q94 204 103 213" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                <path d="M137 213 Q146 204 155 213" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="120" cy="226" rx="9" ry="6" fill="#fecdd3" stroke="#1e293b" stroke-width="2.2"/>
+              </g>
+
+              <!-- Face State 4: Super Excited Sparkly Star Eyes -->
+              <g id="face-state-4" class="hidden">
+                <path d="M94 201 L96.5 208.5 L104 211 L96.5 213.5 L94 221 L91.5 213.5 L84 211 L91.5 208.5 Z" fill="#0284c7"/>
+                <path d="M146 201 L148.5 208.5 L156 211 L148.5 213.5 L146 221 L143.5 213.5 L136 211 L143.5 208.5 Z" fill="#0284c7"/>
+                <path d="M110 223 Q120 236 130 223 Z" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Face State 5: Celebrating Happy Birthday Face! -->
+              <g id="face-state-5" class="hidden">
+                <path d="M85 213 Q94 202 103 213" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M137 213 Q146 202 155 213" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M108 222 Q120 238 132 222 Z" fill="#fb7185" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Cute tiny hearts floating next to face -->
+                <text x="64" y="198" font-size="14">🤍</text>
+                <text x="164" y="198" font-size="14">✨</text>
+              </g>
+            </g>
+
+            <!-- Brand Typography on Bottom Half -->
+            <text x="120" y="295" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#334155">MONSTER</text>
+            <text x="120" y="313" text-anchor="middle" font-family="'Quicksand', sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#0284c7">ZERO ULTRA</text>
+            <rect x="74" y="321" width="92" height="16" rx="8" fill="#e0f2fe"/>
+            <text x="120" y="332" text-anchor="middle" font-family="'Quicksand', sans-serif" font-weight="700" font-size="8.5" letter-spacing="1" fill="#0369a1">FOR PRAVALLIKA 🤍</text>
+
+            <!-- Glossy Specular Highlight -->
+            <rect x="66" y="72" width="13" height="306" fill="#ffffff" opacity="0.5"/>
+            <!-- Animated Holographic Prism Sheen -->
+            <rect class="holo-sheen" x="42" y="70" width="38" height="310" fill="url(#holoGrad)"/>
+            <defs>
+              <linearGradient id="holoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </g>
+
+          <!-- Bottom Metallic Base -->
+          <path d="M56 378 L184 378 L178 386 C176 389, 64 389, 62 386 Z" fill="url(#kawaiiSilver)" stroke="#94a3b8" stroke-width="1"/>
+        </svg>
+        </div>
+      </div>
+
+      <!-- Stage 1 Cute Fizz-O-Meter Progress Bar -->
+      <div id="shake-controls" class="mt-3 w-full max-w-xs bg-white/85 backdrop-blur-md rounded-3xl p-4 border-2 border-sky-200 shadow-lg text-center transition-all duration-500">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2 px-1">
+          <span>🫧 Fizz-O-Meter</span>
+          <span id="fizz-counter-label" class="text-sky-600">0 / 5 Shakes</span>
+        </div>
+
+        <!-- Bubbly Heart Progress Track -->
+        <div class="w-full h-4 bg-sky-100 rounded-full p-0.5 border border-sky-200 overflow-hidden">
+          <div id="fizz-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 via-indigo-300 to-pink-400 transition-all duration-300 ease-out"></div>
+        </div>
+
+        <button id="tap-helper-btn" class="mt-3 w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white font-bubbly font-semibold text-sm sm:text-base shadow-md active:scale-95 transition-all">
+          Tap Can to Shake! 🥤✨
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 2 Interactive Birthday Wish Candle Mini-Card (Reveals on POP) -->
+    <section id="wish-section" class="reveal-section w-full mt-3">
+      <div class="kawaii-card rounded-3xl p-4 sm:p-5 text-center flex flex-col items-center">
+        <p class="font-bubbly text-base sm:text-lg font-bold text-slate-800">
+          Make a Birthday Wish, Pravallika! 🎂
+        </p>
+        <p id="candle-subtext" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+          Close your eyes for a second &amp; tap the candle to blow it out ✨
+        </p>
+
+        <!-- Cute Interactive Cupcake & Candle SVG -->
+        <button id="blow-candle-btn" class="mt-3 group relative flex flex-col items-center focus:outline-none active:scale-95 transition-transform" aria-label="Blow out the birthday candle">
+          <svg width="96" height="106" viewBox="0 0 100 110" fill="none">
+            <!-- Flame (Hides when blown out) -->
+            <g id="candle-flame-group" class="candle-flame">
+              <path d="M50 8 C58 20, 60 28, 50 34 C40 28, 42 20, 50 8 Z" fill="#fb923c"/>
+              <path d="M50 15 C54 22, 55 27, 50 31 C45 27, 46 22, 50 15 Z" fill="#fef08a"/>
+            </g>
+            <!-- Wick -->
+            <line x1="50" y1="33" x2="50" y2="40" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Striped Pastel Candle -->
+            <rect x="44" y="40" width="12" height="26" rx="4" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="45" y1="48" x2="55" y2="52" stroke="#f472b6" stroke-width="3"/>
+            <line x1="45" y1="57" x2="55" y2="61" stroke="#38bdf8" stroke-width="3"/>
+            <!-- Frosting -->
+            <path d="M22 76 C22 62, 78 62, 78 76 C82 82, 74 88, 66 85 C60 90, 40 90, 34 85 C26 88, 18 82, 22 76 Z" fill="#fce7f3" stroke="#f472b6" stroke-width="2"/>
+            <!-- Cute Cupcake Wrapper -->
+            <path d="M26 82 L74 82 L68 104 H32 L26 82 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="38" y1="83" x2="40" y2="103" stroke="#ffffff" stroke-width="2"/>
+            <line x1="50" y1="83" x2="50" y2="103" stroke="#ffffff" stroke-width="2"/>
+            <line x1="62" y1="83" x2="60" y2="103" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+          <span id="candle-badge" class="mt-1 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold group-hover:bg-pink-200 transition-colors">
+            Tap Candle to Blow 🌬️
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 3: Deep, Long & Heartfelt 3-Chapter Confession Journey -->
+    <section id="confession-section" class="reveal-section w-full mt-5 space-y-5">
+      
+      <!-- Main Heartfelt Letter Card -->
+      <div class="kawaii-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        
+        <!-- Cute Header Row -->
+        <div class="flex items-center justify-between border-b-2 border-sky-100 pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-pink-100 border-2 border-white shadow-sm flex items-center justify-center text-xl">
+              💌
+            </div>
+            <div>
+              <h2 class="font-bubbly text-base sm:text-lg font-bold text-slate-800">
+                A Letter Written Only For You
+              </h2>
+              <p class="text-xs font-semibold text-sky-600">
+                100% Honest • Zero Pressure • Pure Heart 🤍
+              </p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-600 text-xs font-bold">
+            For Pravallika 🫧
+          </span>
+        </div>
+
+        <!-- Tap to Unseal Prompt (Interactive Envelope Gate) -->
+        <div id="envelope-gate" class="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-pink-50 border-2 border-dashed border-sky-300 p-6 text-center my-2">
+          <div class="text-4xl mb-2">✉️🤍✨</div>
+          <h3 class="font-bubbly text-lg font-bold text-slate-800">
+            Ee roju nee smile kosam oka chinna sweet note… 😊
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xs mx-auto">
+            No serious tension at all—just pure birthday positivity, honesty, and good vibes for you!
+          </p>
+          <button id="unseal-letter-btn" class="seal-pulse mt-4 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 text-white font-bubbly font-semibold text-sm sm:text-base shadow-md active:scale-95 transition-all">
+            <span>Tap to Open With a Smile</span>
+            <span>😊💌</span>
+          </button>
+        </div>
+
+        <!-- Full 3-Chapter Confession Content (Reveals smoothly when unsealed) -->
+        <div id="full-letter-chapters" class="hidden space-y-6 text-slate-700 text-[15px] sm:text-[16px] leading-[1.85] font-medium">
+          
+          <!-- Warm Opening -->
+          <div class="rounded-2xl bg-sky-50/70 border border-sky-100 p-4">
+            <p class="font-bubbly text-lg sm:text-xl text-slate-900">
+              Happy Birthday Pravallika! 🎂✨
+            </p>
+            <p class="mt-2 text-slate-700">
+              First of all, ee roju nuvvu chala happy ga, full navvuthu undali! Nee birthday roju okka chinna vishayam chala light-hearted ga, pure positivity tho cheppali anipinchindi—just so you always feel valued and appreciated.
+            </p>
+          </div>
+
+          <!-- Chapter 1: About That Day -->
+          <div class="relative pl-4 border-l-4 border-sky-300 space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">
+              <span>Chapter 01</span>
+              <span>•</span>
+              <span>Aa Roju Gurinchi 🫧</span>
+            </div>
+            <h3 class="font-bubbly text-base sm:text-lg font-bold text-slate-900">
+              It came from a genuinely happy heart—never time pass!
+            </h3>
+            <p>
+              Aa roju nen neeku propose chesinappudu, adhi edho <strong>time pass kosam</strong> chesina pani kaadhu, ledha <em>"kali ga unna, okariki okaram thagulukovali"</em> ane casual mind tho kuda nen aa step teeskoledhu.
+            </p>
+            <p>
+              Neetho matladuthunnappudu naaku eppudu oka positive energy, oka chinna happiness vasthundi. <strong>"Neetho unte chala baguntundi, adhi correct"</strong> ani manaspurthiga anipinchi aa roju cheppanu anthe—no regrets, only genuine respect for you!
+            </p>
+          </div>
+
+          <!-- Chapter 2: Why You -->
+          <div class="relative pl-4 border-l-4 border-pink-300 space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-xs font-bold">
+              <span>Chapter 02</span>
+              <span>•</span>
+              <span>Nuvvu Ante Enduku Istam 🤍</span>
+            </div>
+            <h3 class="font-bubbly text-base sm:text-lg font-bold text-slate-900">
+              You effortlessly make everything brighter
+            </h3>
+            <p>
+              Nuvvu navve vidhanam, nuvvu chinna chinna vishayalaki cute ga react ayye teeru, nee natural charm—anni chala refreshing ga untayi.
+            </p>
+            <p>
+              Just like your favorite <strong>White Monster Zero Ultra</strong>—cool, crisp, zero fake sugar, and instantly uplifting—nuvvu kuda anthe unique ga anipisthav. Andhuke neetho unna prathi moment chala special ga untundi!
+            </p>
+          </div>
+
+          <!-- Chapter 3: Today & Always (Zero Pressure & Pure Joy) -->
+          <div class="relative pl-4 border-l-4 border-indigo-300 space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+              <span>Chapter 03</span>
+              <span>•</span>
+              <span>Always Wishing Your Happiness ✨</span>
+            </div>
+            <h3 class="font-bubbly text-base sm:text-lg font-bold text-slate-900">
+              Zero pressure, zero stress—only your big smile matters!
+            </h3>
+            <p>
+              Ippudu nee birthday roju kuda idhi enduku chepthunna ante, neeku elanti overthinking kaani, pressure kaani pettali ani asalu kaadhu. Ee page chusi nuvvu okka sari navvithe adhe naaku chalu!
+            </p>
+            <p>
+              Naa side nundi aa feeling ippatiki sincere eh, kaani dhani kante mundhu <strong>nee happiness and nee comfort</strong> naaku eppatiki top priority. Enjoy your birthday to the fullest!
+            </p>
+          </div>
+
+          <!-- Highlighted Final Confession Box -->
+          <div class="rounded-3xl bg-gradient-to-r from-sky-100/80 via-white to-pink-100/80 border-2 border-sky-200 p-5 text-center shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-600 mb-1">
+              With a big smile &amp; pure honesty
+            </p>
+            <p class="font-bubbly text-xl sm:text-2xl font-bold text-slate-900">
+              "I really like you, Pravallika!" 🤍🫧
+            </p>
+            <p class="font-hand text-2xl sm:text-3xl text-pink-600 mt-1.5">
+              Keep smiling always—you deserve all the happiness &amp; chilled White Monsters in the world! 🎂✨
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 4: 6 Interactive "Tap to Pop" Fizz Bubble Cards -->
+      <div class="kawaii-card rounded-3xl p-5 sm:p-7">
+        <div class="text-center mb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold mb-1">
+            🫧 Interactive Fizz Bubbles
+          </span>
+          <h3 class="font-bubbly text-lg sm:text-xl font-bold text-slate-800">
+            Tap Each Bubble to Pop a Little Note!
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500">
+            (<span id="popped-count-label" class="font-bold text-sky-600">0</span> / 6 bubbles popped)
+          </p>
+        </div>
+
+        <div id="fizz-bubbles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Bubble 1 -->
+          <button type="button" class="fizz-bubble-card text-left rounded-2xl bg-white/75 border-2 border-sky-100 p-4 shadow-sm" data-note="White Monster is crisp, zero-nonsense, and instantly lifts the mood—literally the exact same energy you bring whenever you're around! 🤍🥤">
+            <div class="flex items-center justify-between">
+              <span class="font-bubbly font-bold text-sm text-sky-700">🫧 Bubble #1</span>
+              <span class="bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Tap to Pop</span>
+            </div>
+            <p class="bubble-title font-bubbly text-sm sm:text-base font-semibold text-slate-800 mt-1.5">
+              Why White Monster reminds me of you
+            </p>
+            <p class="bubble-secret hidden text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed border-t border-sky-100 pt-2"></p>
+          </button>
+
+          <!-- Bubble 2 -->
+          <button type="button" class="fizz-bubble-card text-left rounded-2xl bg-white/75 border-2 border-pink-100 p-4 shadow-sm" data-note="Every random conversation with you somehow turns into the best part of my day without even trying. ✨💬">
+            <div class="flex items-center justify-between">
+              <span class="font-bubbly font-bold text-sm text-pink-600">🫧 Bubble #2</span>
+              <span class="bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">Tap to Pop</span>
+            </div>
+            <p class="bubble-title font-bubbly text-sm sm:text-base font-semibold text-slate-800 mt-1.5">
+              My favorite thing about talking to you
+            </p>
+            <p class="bubble-secret hidden text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed border-t border-pink-100 pt-2"></p>
+          </button>
+
+          <!-- Bubble 3 -->
+          <button type="button" class="fizz-bubble-card text-left rounded-2xl bg-white/75 border-2 border-indigo-100 p-4 shadow-sm" data-note="You have this superpower of turning an ordinary boring day into a genuinely happy one just by being yourself! 😊🌟">
+            <div class="flex items-center justify-between">
+              <span class="font-bubbly font-bold text-sm text-indigo-600">🫧 Bubble #3</span>
+              <span class="bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Tap to Pop</span>
+            </div>
+            <p class="bubble-title font-bubbly text-sm sm:text-base font-semibold text-slate-800 mt-1.5">
+              Your secret everyday superpower
+            </p>
+            <p class="bubble-secret hidden text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed border-t border-indigo-100 pt-2"></p>
+          </button>
+
+          <!-- Bubble 4 -->
+          <button type="button" class="fizz-bubble-card text-left rounded-2xl bg-white/75 border-2 border-sky-100 p-4 shadow-sm" data-note="I hope this year brings you zero stress, big wins, endless laughter, and every single thing you silently wish for! 🎂🌟">
+            <div class="flex items-center justify-between">
+              <span class="font-bubbly font-bold text-sm text-sky-700">🫧 Bubble #4</span>
+              <span class="bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Tap to Pop</span>
+            </div>
+            <p class="bubble-title font-bubbly text-sm sm:text-base font-semibold text-slate-800 mt-1.5">
+              My biggest wish for your year ahead
+            </p>
+            <p class="bubble-secret hidden text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed border-t border-sky-100 pt-2"></p>
+          </button>
+
+          <!-- Bubble 5 -->
+          <button type="button" class="fizz-bubble-card text-left rounded-2xl bg-white/75 border-2 border-pink-100 p-4 shadow-sm" data-note="Whether you take days, weeks, or just want things to stay relaxed and natural—I respect your space 100%. No awkwardness ever! 🤝🤍">
+            <div class="flex items-center justify-between">
+              <span class="font-bubbly font-bold text-sm text-pink-600">🫧 Bubble #5</span>
+              <span class="bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">Tap to Pop</span>
+            </div>
+            <p class="bubble-title font-bubbly text-sm sm:text-base font-semibold text-slate-800 mt-1.5">
+              My zero-pressure promise to you
+            </p>
+            <p class="bubble-secret hidden text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed border-t border-pink-100 pt-2"></p>
+          </button>
+
+          <!-- Bubble 6 -->
+          <button type="button" class="fizz-bubble-card text-left rounded-2xl bg-white/75 border-2 border-indigo-100 p-4 shadow-sm" data-note="Whenever you want a chilled White Monster Zero Ultra treat on me, just say the word—birthday treat pending! 🧊🥤✨">
+            <div class="flex items-center justify-between">
+              <span class="font-bubbly font-bold text-sm text-indigo-600">🫧 Bubble #6</span>
+              <span class="bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Tap to Pop</span>
+            </div>
+            <p class="bubble-title font-bubbly text-sm sm:text-base font-semibold text-slate-800 mt-1.5">
+              A tiny birthday treat voucher 🤫
+            </p>
+            <p class="bubble-secret hidden text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed border-t border-indigo-100 pt-2"></p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 5: Detailed White Monster Zero Ultra "Vibe Facts" Nutrition Label -->
+      <div class="kawaii-card rounded-3xl p-5 sm:p-7">
+        <div class="rounded-2xl bg-white border-2 border-slate-800 p-4 sm:p-5 text-slate-800 shadow-sm">
+          <div class="border-b-4 border-slate-900 pb-2 mb-2">
+            <h3 class="font-bubbly font-bold text-xl sm:text-2xl uppercase tracking-tight text-slate-900">
+              Vibe Facts
+            </h3>
+            <p class="text-xs font-semibold text-slate-500">
+              White Monster Zero Ultra • Special Pravallika Birthday Edition
+            </p>
+          </div>
+
+          <div class="flex justify-between text-xs font-bold border-b-2 border-slate-800 py-1.5">
+            <span>Serving Size</span>
+            <span>1 Genuine Heart (500ml)</span>
+          </div>
+
+          <div class="divide-y divide-slate-200 text-xs sm:text-sm font-semibold">
+            <div class="flex justify-between py-2">
+              <span>🤍 Pure Sincerity &amp; Honesty</span>
+              <span class="font-bold text-sky-700">100%</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span>⏳ Time Pass Intentions</span>
+              <span class="font-bold text-pink-600">0g (0%)</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span>🥱 Boredom / "Kali Ga Unna" Vibes</span>
+              <span class="font-bold text-pink-600">0g (0%)</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span>🫧 Pressure or Force</span>
+              <span class="font-bold text-pink-600">0mg (0%)</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span>🛡️ Respect For Your Comfort &amp; Space</span>
+              <span class="font-bold text-sky-700">100%</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span>✨ Birthday Happiness &amp; Good Wishes</span>
+              <span class="font-bold text-indigo-600">Unlimited</span>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t-2 border-slate-800 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-900">INGREDIENTS:</strong> Carbonated Ice-Cold Sincerity, Genuine Care, Effortless Smiles, Zero Fake Sugar, and One Chilled White Monster Can.
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 5.5: Interactive "Pravallika Starlight Constellation" Night Sky Card -->
+      <div class="rounded-3xl p-5 sm:p-7 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-2 border-indigo-300/40 shadow-xl text-white relative overflow-hidden">
+        <div class="text-center mb-3 relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-bold mb-1">
+            🌌 Magical Constellation Mode
+          </span>
+          <h3 class="font-bubbly text-lg sm:text-xl font-bold text-white">
+            Connect the Stars for Pravallika ✨
+          </h3>
+          <p id="constellation-hint" class="text-xs sm:text-sm text-indigo-200 mt-0.5">
+            Tap the glowing stars in the night sky (<span id="stars-lit-count" class="font-bold text-pink-300">0</span> / 8 lit)
+          </p>
+        </div>
+
+        <div class="relative w-full h-60 sm:h-64 rounded-2xl bg-slate-950/70 border border-indigo-400/25 overflow-hidden">
+          <canvas id="constellation-canvas" class="w-full h-full block cursor-pointer"></canvas>
+          <div id="constellation-secret-banner" class="hidden pointer-events-none absolute inset-x-3 bottom-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 px-3 py-2 text-center">
+            <p class="font-bubbly text-sm sm:text-base font-bold text-pink-200">
+              💖 Written in the stars: You make every ordinary day shine!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 5.8: Interactive "How Much Happiness Do You Deserve?" Meter -->
+      <div class="kawaii-card rounded-3xl p-5 sm:p-7 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-1">
+          🎚️ Cute Interactive Meter
+        </span>
+        <h3 class="font-bubbly text-lg sm:text-xl font-bold text-slate-800">
+          Slide to Set Your Birthday Happiness Level!
+        </h3>
+        <div class="mt-4 px-2">
+          <input id="happiness-slider" type="range" min="1" max="100" value="85" class="kawaii-slider w-full" aria-label="Birthday happiness level slider" />
+          <div class="flex justify-between text-[11px] font-bold text-slate-400 mt-1.5">
+            <span>100%</span>
+            <span>1000%</span>
+            <span>∞ White Monsters</span>
+          </div>
+        </div>
+        <div id="happiness-readout" class="mt-3 rounded-2xl bg-gradient-to-r from-sky-50 via-white to-pink-50 border border-pink-200 py-2.5 px-4 font-bubbly text-sm sm:text-base font-bold text-pink-600">
+          ✨ Level 85: Main Character Glow &amp; Unlimited Smiles!
+        </div>
+      </div>
+
+      <!-- Stage 6: Cute Zero-Pressure "Pick a Vibe" Reaction & Copy Reply Box -->
+      <div class="kawaii-card rounded-3xl p-5 sm:p-7 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold mb-1.5">
+          💬 Optional &amp; Zero Pressure
+        </span>
+        <h3 class="font-bubbly text-lg sm:text-xl font-bold text-slate-800">
+          Pick a Cute Vibe Reaction!
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5 max-w-sm mx-auto">
+          If you feel like replying on WhatsApp, tap any mood below to copy a sweet message—or just enjoy your day with a smile! 🤍
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+          <button type="button" class="vibe-choice-btn rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-200 p-3 text-xs sm:text-sm font-bubbly font-semibold text-slate-700 shadow-sm active:scale-95 transition-all" data-reply="Thank you so much for the cute White Monster wish! That was genuinely really sweet 🥹🤍">
+            🥹 That was really sweet
+          </button>
+          <button type="button" class="vibe-choice-btn rounded-2xl bg-white hover:bg-pink-50 border-2 border-pink-200 p-3 text-xs sm:text-sm font-bubbly font-semibold text-slate-700 shadow-sm active:scale-95 transition-all" data-reply="Thank you for being so honest and respectful! Means a lot 🤍✨">
+            🤍 Thanks for being honest
+          </button>
+          <button type="button" class="vibe-choice-btn rounded-2xl bg-white hover:bg-indigo-50 border-2 border-indigo-200 p-3 text-xs sm:text-sm font-bubbly font-semibold text-slate-700 shadow-sm active:scale-95 transition-all" data-reply="Haha loved the White Monster animation! Birthday White Monster treat is officially pending now 🥤🫧">
+            🫧 White Monster treat pending!
+          </button>
+          <button type="button" class="vibe-choice-btn rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 p-3 text-xs sm:text-sm font-bubbly font-semibold text-slate-700 shadow-sm active:scale-95 transition-all" data-reply="Thank you for the birthday wishes! Let's catch up and talk soon 😊✨">
+            ✨ Let's talk soon
+          </button>
+        </div>
+
+        <!-- Copied Reply Toast Banner -->
+        <div id="reply-copied-box" class="hidden mt-4 rounded-2xl bg-gradient-to-r from-sky-50 to-pink-50 border-2 border-sky-200 p-3.5 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-700">✅ Copied to clipboard! Ready to paste in chat:</span>
+          </div>
+          <p id="copied-reply-preview" class="text-xs sm:text-sm font-semibold text-slate-700 mt-1 italic"></p>
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <div class="mt-6 pt-4 border-t-2 border-sky-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="send-fizz-heart-btn" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bubbly font-semibold text-sm shadow-md active:scale-95 transition-all">
+            <span>Shower Fizz Hearts</span>
+            <span>🤍🫧</span>
+          </button>
+
+          <button id="replay-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white hover:bg-sky-50 text-slate-700 border-2 border-sky-200 font-bubbly font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all">
+            <span>Replay Shake &amp; Pop</span>
+            <span>🔄</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Cute Side-Popping Mini White Monster Can (Pops on side, plays open sound, disappears in 1s!) -->
+  <div id="side-monster-widget" aria-hidden="true">
+    <div class="relative flex flex-col items-end">
+      <div class="mb-1 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border-2 border-sky-200 shadow-md">
+        <p class="font-bubbly text-xs font-bold text-sky-700 whitespace-nowrap">
+          Kssshhh! 🥤✨ Keep reading~
+        </p>
+      </div>
+      <svg width="68" height="112" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_10px_18px_rgba(14,165,233,0.3)]">
+        <!-- Popped Open Pull Tab -->
+        <g transform="translate(60, 26) rotate(-42)">
+          <ellipse cx="0" cy="-6" rx="13" ry="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        </g>
+        <!-- Top Rim -->
+        <ellipse cx="60" cy="30" rx="36" ry="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <!-- White Monster Mini Body -->
+        <rect x="24" y="32" width="72" height="146" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+        <rect x="24" y="38" width="72" height="7" fill="#e0f2fe"/>
+        <rect x="24" y="160" width="72" height="8" fill="#fce7f3"/>
+        <!-- Silver 3-Claw Mini Mark -->
+        <path d="M44 52 L46 86 M60 48 L60 90 M76 52 L74 86" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+        <!-- Cute Happy Eyes & Blush -->
+        <path d="M40 112 Q46 105 52 112" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M68 112 Q74 105 80 112" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="38" cy="119" rx="5.5" ry="3" fill="#fda4af"/>
+        <ellipse cx="82" cy="119" rx="5.5" ry="3" fill="#fda4af"/>
+        <path d="M54 119 Q60 127 66 119" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <!-- Mini Label -->
+        <text x="60" y="146" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="11" fill="#334155">ULTRA</text>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Cute Web Audio Synthesizer for Kawaii Pops, Shakes, Sparkle Chimes, Can Open & Fizz
+     */
+    class KawaiiSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playShake(intensity = 1) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+
+          // Cute bubbly pitch sweep
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          const baseFreq = 260 + intensity * 65;
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.14);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+
+          // Fizzy slosh noise
+          const bufSize = Math.floor(this.ctx.sampleRate * 0.18);
+          const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI);
+          }
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1400 + intensity * 350, now);
+
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.14, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(this.ctx.destination);
+          noise.start(now);
+        } catch (e) {}
+      }
+
+      playKawaiiBoom() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+
+          // Pull-tab pop
+          const popOsc = this.ctx.createOscillator();
+          const popGain = this.ctx.createGain();
+          popOsc.type = 'triangle';
+          popOsc.frequency.setValueAtTime(1400, now);
+          popOsc.frequency.exponentialRampToValueAtTime(240, now + 0.08);
+          popGain.gain.setValueAtTime(0.38, now);
+          popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          popOsc.connect(popGain);
+          popGain.connect(this.ctx.destination);
+          popOsc.start(now);
+          popOsc.stop(now + 0.1);
+
+          // Carbonated Fizz Cascade
+          const fizzDur = 1.6;
+          const bufSize = Math.floor(this.ctx.sampleRate * fizzDur);
+          const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.92 ? 1.7 : 0.85);
+          }
+
+          const fizz = this.ctx.createBufferSource();
+          fizz.buffer = buf;
+
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(2800, now + 0.04);
+
+          const fGain = this.ctx.createGain();
+          fGain.gain.setValueAtTime(0.32, now + 0.04);
+          fGain.gain.exponentialRampToValueAtTime(0.001, now + fizzDur);
+
+          fizz.connect(hp);
+          hp.connect(fGain);
+          fGain.connect(this.ctx.destination);
+          fizz.start(now + 0.04);
+
+          // Kawaii Celebration Chime Arpeggio (C5 - E5 - G5 - B5 - C6)
+          const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            const start = now + 0.12 + idx * 0.085;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.linearRampToValueAtTime(0.18, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.58);
+          });
+        } catch (e) {}
+      }
+
+      playSparkleChime() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const freqs = [880, 1174.66, 1318.51];
+          freqs.forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.05);
+            g.gain.setValueAtTime(0.12, now + i * 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.3);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(now + i * 0.05);
+            osc.stop(now + i * 0.05 + 0.32);
+          });
+        } catch (e) {}
+      }
+
+      // Music-Box "Happy Birthday To You" Melody
+      playBirthdayMusicBox() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + 0.65;
+          const melody = [
+            { f: 523.25, d: 0.25, gap: 0.28 },
+            { f: 523.25, d: 0.20, gap: 0.24 },
+            { f: 587.33, d: 0.45, gap: 0.48 },
+            { f: 523.25, d: 0.45, gap: 0.48 },
+            { f: 698.46, d: 0.45, gap: 0.48 },
+            { f: 659.25, d: 0.75, gap: 0.85 },
+
+            { f: 523.25, d: 0.25, gap: 0.28 },
+            { f: 523.25, d: 0.20, gap: 0.24 },
+            { f: 587.33, d: 0.45, gap: 0.48 },
+            { f: 523.25, d: 0.45, gap: 0.48 },
+            { f: 783.99, d: 0.45, gap: 0.48 },
+            { f: 698.46, d: 0.85, gap: 0.90 }
+          ];
+          let t = now;
+          melody.forEach((n) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.14, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + n.d + 0.15);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + n.d + 0.18);
+            t += n.gap;
+          });
+        } catch (e) {}
+      }
+
+      // Soft Wind Whoosh when blowing out the birthday candle
+      playBlowWhoosh() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const dur = 0.55;
+          const bufSize = Math.floor(this.ctx.sampleRate * dur);
+          const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI);
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(750, now);
+          lp.frequency.exponentialRampToValueAtTime(220, now + dur);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          src.connect(lp);
+          lp.connect(gain);
+          gain.connect(this.ctx.destination);
+          src.start(now);
+
+          // Twinkle wish chime right after blowing
+          [1046.5, 1318.51, 1567.98].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            const t = now + 0.25 + idx * 0.08;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.11, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.38);
+          });
+        } catch (e) {}
+      }
+
+      // Quick crisp White Monster pull-tab click + short carbonated hiss for side-pop can
+      playQuickCanOpen() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+
+          // Metallic pull-tab snap
+          const popOsc = this.ctx.createOscillator();
+          const popGain = this.ctx.createGain();
+          popOsc.type = 'triangle';
+          popOsc.frequency.setValueAtTime(1650, now);
+          popOsc.frequency.exponentialRampToValueAtTime(300, now + 0.055);
+          popGain.gain.setValueAtTime(0.32, now);
+          popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          popOsc.connect(popGain);
+          popGain.connect(this.ctx.destination);
+          popOsc.start(now);
+          popOsc.stop(now + 0.07);
+
+          // Short crisp fizz release (0.45s)
+          const fizzDur = 0.45;
+          const bufSize = Math.floor(this.ctx.sampleRate * fizzDur);
+          const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.94 ? 1.5 : 0.9);
+          }
+          const fizz = this.ctx.createBufferSource();
+          fizz.buffer = buf;
+
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(3100, now + 0.02);
+
+          const fGain = this.ctx.createGain();
+          fGain.gain.setValueAtTime(0.24, now + 0.02);
+          fGain.gain.exponentialRampToValueAtTime(0.001, now + fizzDur);
+
+          fizz.connect(hp);
+          hp.connect(fGain);
+          fGain.connect(this.ctx.destination);
+          fizz.start(now + 0.02);
+          fizz.stop(now + fizzDur);
+        } catch (e) {}
+      }
+    }
+
+    /**
+     * Kawaii Canvas Particle Engine: Bubbles, Hearts, Sparkles & Pastel Confetti
+     */
+    class KawaiiParticleEngine {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.particles = [];
+        this.isCelebrating = false;
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        this.loop = this.loop.bind(this);
+        requestAnimationFrame(this.loop);
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = this.width * dpr;
+        this.canvas.height = this.height * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      spawnMiniBurst(x, y, count = 14, includeHearts = false) {
+        const pastelColors = ['#ffffff', '#bae6fd', '#fbcfe8', '#fde047', '#ddd6fe'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2 + Math.random() * 6;
+          const types = includeHearts ? ['bubble', 'heart', 'star'] : ['bubble', 'star'];
+          this.particles.push({
+            type: types[Math.floor(Math.random() * types.length)],
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            r: 4 + Math.random() * 6,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.015,
+            gravity: 0.05,
+            color: pastelColors[Math.floor(Math.random() * pastelColors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.1
+          });
+        }
+      }
+
+      spawnCelebrationBoom(originX, originY) {
+        this.isCelebrating = true;
+        const pastelColors = ['#ffffff', '#7dd3fc', '#f472b6', '#facc15', '#c084fc', '#fda4af'];
+        for (let i = 0; i < 165; i++) {
+          const spread = (Math.random() - 0.5) * Math.PI * 1.1;
+          const angle = -Math.PI / 2 + spread;
+          const speed = 7 + Math.random() * 19;
+          const types = ['bubble', 'heart', 'star', 'confetti'];
+          this.particles.push({
+            type: types[Math.floor(Math.random() * types.length)],
+            x: originX + (Math.random() - 0.5) * 36,
+            y: originY,
+            vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 4,
+            vy: Math.sin(angle) * speed - Math.random() * 4,
+            r: 5 + Math.random() * 8,
+            alpha: 1,
+            decay: 0.0045 + Math.random() * 0.006,
+            gravity: 0.16,
+            color: pastelColors[Math.floor(Math.random() * pastelColors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.15
+          });
+        }
+      }
+
+      spawnAmbientFloat() {
+        if (this.particles.length > 180) return;
+        const isHeart = Math.random() > 0.65;
+        this.particles.push({
+          type: isHeart ? 'heart' : 'bubble',
+          x: Math.random() * this.width,
+          y: this.height + 15,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -(1.2 + Math.random() * 2.2),
+          r: 4 + Math.random() * 7,
+          alpha: 0.75,
+          decay: 0.0025,
+          gravity: -0.008,
+          color: isHeart ? '#f472b6' : '#ffffff',
+          rot: 0,
+          vRot: 0.02
+        });
+      }
+
+      drawHeart(ctx, x, y, size, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size, 0, -size, topCurveHeight);
+        ctx.bezierCurveTo(-size, (size + topCurveHeight) / 2, 0, size * 1.15, 0, size * 1.35);
+        ctx.bezierCurveTo(0, size * 1.15, size, (size + topCurveHeight) / 2, size, topCurveHeight);
+        ctx.bezierCurveTo(size, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawStar(ctx, x, y, r, rot, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          ctx.lineTo(0, -r * 1.4);
+          ctx.lineTo(r * 0.35, -r * 0.35);
+          ctx.rotate(Math.PI / 2);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      loop() {
+        this.ctx.clearRect(0, 0, this.width, this.height);
+
+        if (this.isCelebrating && Math.random() < 0.45) {
+          this.spawnAmbientFloat();
+        }
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.vx *= 0.99;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y < -50 || p.y > this.height + 60) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, p.alpha);
+
+          if (p.type === 'bubble') {
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            this.ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+            this.ctx.fill();
+            this.ctx.lineWidth = 1.5;
+            this.ctx.strokeStyle = '#7dd3fc';
+            this.ctx.stroke();
+
+            // Cute bubble shine
+            this.ctx.beginPath();
+            this.ctx.arc(p.x - p.r * 0.32, p.y - p.r * 0.32, p.r * 0.28, 0, Math.PI * 2);
+            this.ctx.fillStyle = '#ffffff';
+            this.ctx.fill();
+          } else if (p.type === 'heart') {
+            this.drawHeart(this.ctx, p.x, p.y - p.r * 0.5, p.r * 0.85, p.color);
+          } else if (p.type === 'star') {
+            this.drawStar(this.ctx, p.x, p.y, p.r, p.rot, p.color);
+          } else {
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate(p.rot);
+            this.ctx.fillStyle = p.color;
+            this.ctx.fillRect(-p.r * 0.7, -p.r * 0.4, p.r * 1.4, p.r * 0.8);
+          }
+
+          this.ctx.restore();
+        }
+
+        requestAnimationFrame(this.loop);
+      }
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const sound = new KawaiiSoundEngine();
+      const particles = new KawaiiParticleEngine(document.getElementById('kawaii-canvas'));
+
+      const canWrapper = document.getElementById('can-wrapper');
+      const canTiltLayer = document.getElementById('can-tilt-layer');
+      const canSvg = document.getElementById('kawaii-can-svg');
+      const tapHelperBtn = document.getElementById('tap-helper-btn');
+      const shakeControls = document.getElementById('shake-controls');
+      const fizzProgressBar = document.getElementById('fizz-progress-bar');
+      const fizzCounterLabel = document.getElementById('fizz-counter-label');
+      const speechText = document.getElementById('speech-text');
+      const birthdayHeader = document.getElementById('birthday-header');
+      const wishSection = document.getElementById('wish-section');
+      const confessionSection = document.getElementById('confession-section');
+      const blowCandleBtn = document.getElementById('blow-candle-btn');
+      const candleFlameGroup = document.getElementById('candle-flame-group');
+      const candleSubtext = document.getElementById('candle-subtext');
+      const candleBadge = document.getElementById('candle-badge');
+      const sendFizzHeartBtn = document.getElementById('send-fizz-heart-btn');
+      const instantSmileBtn = document.getElementById('instant-smile-btn');
+      const replayBtn = document.getElementById('replay-btn');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      const buddyIce = document.getElementById('buddy-ice');
+      const buddyStar = document.getElementById('buddy-star');
+
+      const MAX_SHAKES = 5;
+      let shakeCount = 0;
+      let isPopped = false;
+      let balloonInterval = null;
+
+      // 3D Interactive Pointer / Touch Tilt on the White Monster Can
+      if (canWrapper && canTiltLayer) {
+        canWrapper.addEventListener('pointermove', (e) => {
+          const rect = canWrapper.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotY = relX * 26;
+          const rotX = -relY * 22;
+          canTiltLayer.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+        });
+        canWrapper.addEventListener('pointerleave', () => {
+          canTiltLayer.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Expanding Icy Shockwave Ring Helper
+      function spawnShockwaveRing(x, y) {
+        const ring = document.createElement('div');
+        ring.className = 'shockwave-ring';
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 1000);
+      }
+
+      // Rising Kawaii Pastel Balloons Parade
+      function spawnSingleBalloon() {
+        const balloon = document.createElement('div');
+        balloon.className = 'kawaii-balloon';
+        const palette = [
+          { fill: '#bae6fd', stroke: '#38bdf8' },
+          { fill: '#fbcfe8', stroke: '#f472b6' },
+          { fill: '#ddd6fe', stroke: '#a78bfa' },
+          { fill: '#fef08a', stroke: '#facc15' },
+          { fill: '#ffffff', stroke: '#7dd3fc' }
+        ];
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        const leftPct = 5 + Math.random() * 88;
+        const dur = 7 + Math.random() * 5;
+        balloon.style.left = `${leftPct}vw`;
+        balloon.style.animationDuration = `${dur}s`;
+        balloon.innerHTML = `
+          <svg width="44" height="72" viewBox="0 0 44 72" fill="none">
+            <path d="M22 44 C22 54, 17 59, 23 68" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="22" cy="22" rx="17" ry="20" fill="${col.fill}" stroke="${col.stroke}" stroke-width="2"/>
+            <ellipse cx="16" cy="14" rx="3.5" ry="6" transform="rotate(-22 16 14)" fill="#ffffff" opacity="0.75"/>
+            <path d="M19 42 L25 42 L22 46 Z" fill="${col.stroke}"/>
+          </svg>
+        `;
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), dur * 1000 + 200);
+      }
+
+      function startBalloonParade() {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(spawnSingleBalloon, i * 280);
+        }
+        if (balloonInterval) clearInterval(balloonInterval);
+        balloonInterval = setInterval(() => {
+          if (isPopped) spawnSingleBalloon();
+        }, 1400);
+      }
+
+      const cuteSpeeches = [
+        "Tap me to shake the fizz! 🫧❄️",
+        "Hehe! That tickles! Keep shaking~ 🤭🫧",
+        "Woah, getting super bubbly inside! 🌀✨",
+        "Puffing cheeks! Fizz pressure rising! 😳💨",
+        "One more tap! Ready to POP?! 🌟🎉",
+        "YAY!! Happy Birthday Pravallika!! 🎂🤍"
+      ];
+
+      const comicWords = [
+        "Shake! 🫧",
+        "Fizz~ ✨",
+        "Bloop! 🤍",
+        "Swish! ❄️",
+        "Pop-Pop! 🌟"
+      ];
+
+      function setKawaiiFace(stateIndex) {
+        for (let i = 0; i <= 5; i++) {
+          const el = document.getElementById(`face-state-${i}`);
+          if (el) {
+            if (i === stateIndex) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          }
+        }
+      }
+
+      function spawnComicPopup(text, originX, originY) {
+        const el = document.createElement('div');
+        el.className = 'comic-pop text-xs sm:text-sm';
+        el.textContent = text;
+        const offsetX = (Math.random() - 0.5) * 110;
+        const offsetY = (Math.random() - 0.5) * 60 - 30;
+        el.style.left = `${originX + offsetX}px`;
+        el.style.top = `${originY + offsetY}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+
+      function handleCanTap() {
+        const rect = canWrapper.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        // If already popped, bounce happily and shoot hearts & bubbles!
+        if (isPopped) {
+          sound.playSparkleChime();
+          canWrapper.classList.remove('can-pop-jump');
+          void canWrapper.offsetWidth;
+          canWrapper.classList.add('can-pop-jump');
+          particles.spawnMiniBurst(centerX, rect.top + 35, 18, true);
+          spawnComicPopup("Yay Pravallika! 🤍", centerX - 40, rect.top + 20);
+          return;
+        }
+
+        shakeCount++;
+        if (navigator.vibrate) {
+          navigator.vibrate(shakeCount >= MAX_SHAKES ? [40, 30, 90] : 30);
+        }
+
+        const pct = Math.min((shakeCount / MAX_SHAKES) * 100, 100);
+        fizzProgressBar.style.width = `${pct}%`;
+        fizzCounterLabel.textContent = `${shakeCount} / ${MAX_SHAKES} Shakes`;
+
+        if (shakeCount < MAX_SHAKES) {
+          sound.playShake(shakeCount);
+          setKawaiiFace(shakeCount);
+          speechText.textContent = cuteSpeeches[shakeCount];
+
+          canWrapper.classList.remove('can-idle-bob', 'shake-soft', 'shake-super');
+          void canWrapper.offsetWidth;
+          canWrapper.classList.add(shakeCount >= 3 ? 'shake-super' : 'shake-soft');
+
+          particles.spawnMiniBurst(centerX, centerY, 8 + shakeCount * 3, false);
+          spawnComicPopup(comicWords[(shakeCount - 1) % comicWords.length], centerX - 30, centerY - 30);
+
+          if (shakeCount === 4) {
+            tapHelperBtn.textContent = "Final Tap to BOOM! 🎉✨";
+            tapHelperBtn.classList.remove('from-sky-400', 'to-blue-500');
+            tapHelperBtn.classList.add('from-pink-400', 'to-rose-500');
+          }
+        } else {
+          triggerKawaiiExplosion(centerX, rect.top + 35);
+        }
+      }
+
+      function triggerKawaiiExplosion(popX, popY) {
+        isPopped = true;
+        sound.playKawaiiBoom();
+        sound.playBirthdayMusicBox();
+        setKawaiiFace(5);
+        speechText.textContent = cuteSpeeches[5];
+
+        // Open pull tab & do celebratory jump
+        canSvg.classList.add('tab-opened');
+        canWrapper.classList.remove('can-idle-bob', 'shake-soft', 'shake-super');
+        void canWrapper.offsetWidth;
+        canWrapper.classList.add('can-pop-jump');
+
+        setTimeout(() => {
+          if (isPopped) {
+            canWrapper.classList.remove('can-pop-jump');
+            canWrapper.classList.add('can-idle-bob');
+          }
+        }, 760);
+
+        // Shift theme + launch shockwave, balloons & particle fountain
+        document.body.classList.add('celebration-mode');
+        spawnShockwaveRing(popX, popY);
+        startBalloonParade();
+        particles.spawnCelebrationBoom(popX, popY);
+        spawnComicPopup("BOOM!! 🎂🤍✨", popX - 45, popY - 10);
+
+        // Hide shake progress card smoothly
+        shakeControls.style.opacity = '0';
+        shakeControls.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+          shakeControls.classList.add('hidden');
+        }, 380);
+
+        // Reveal Birthday Header, Wish Candle, and Confession Card
+        setTimeout(() => {
+          birthdayHeader.classList.add('visible');
+        }, 200);
+
+        setTimeout(() => {
+          wishSection.classList.add('visible');
+        }, 420);
+
+        setTimeout(() => {
+          confessionSection.classList.add('visible');
+        }, 650);
+      }
+
+      // Can & Helper Button Listeners
+      canWrapper.addEventListener('click', handleCanTap);
+      canWrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleCanTap();
+        }
+      });
+      tapHelperBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleCanTap();
+      });
+
+      // Interactive Companion Buddies (Ice Cube & Sparkle Star)
+      buddyIce.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playSparkleChime();
+        const r = buddyIce.getBoundingClientRect();
+        particles.spawnMiniBurst(r.left + 32, r.top + 32, 12, false);
+        spawnComicPopup("Stay cool! 🧊", r.left, r.top);
+      });
+
+      buddyStar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playSparkleChime();
+        const r = buddyStar.getBoundingClientRect();
+        particles.spawnMiniBurst(r.left + 32, r.top + 32, 12, true);
+        spawnComicPopup("Shine bright! ✨", r.left - 10, r.top);
+      });
+
+      // Interactive Blow-Out Birthday Candle
+      let candleBlown = false;
+      blowCandleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const r = blowCandleBtn.getBoundingClientRect();
+        if (!candleBlown) {
+          candleBlown = true;
+          sound.playBlowWhoosh();
+          candleFlameGroup.classList.add('hidden');
+          candleSubtext.textContent = "Yay!! May every single wish you made come true, Pravallika! 🤍✨";
+          candleBadge.textContent = "Wish Made! 🌟 (Tap to relight)";
+          particles.spawnMiniBurst(r.left + r.width / 2, r.top + 20, 22, true);
+          spawnComicPopup("Make a wish~ 🌟", r.left + 10, r.top);
+        } else {
+          candleBlown = false;
+          sound.playSparkleChime();
+          candleFlameGroup.classList.remove('hidden');
+          candleSubtext.textContent = "Candle relit! Make another birthday wish ✨";
+          candleBadge.textContent = "Tap Candle to Blow 🌬️";
+        }
+      });
+
+      // Shower Fizz Hearts Button
+      sendFizzHeartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playSparkleChime();
+        const r = sendFizzHeartBtn.getBoundingClientRect();
+        particles.spawnMiniBurst(r.left + r.width / 2, r.top, 28, true);
+        spawnComicPopup("Sending 🤍🫧!", r.left + 20, r.top - 10);
+      });
+
+      // Instant Smile Boost Button (Uplifting joy burst + sweet compliment pop-up)
+      const smileBoostNotes = [
+        "Keep smiling Pravallika! 😊✨",
+        "You're pure sunshine! ☀️🤍",
+        "Birthday Queen Energy! 👑🎂",
+        "Chilled White Monster Vibes! 🥤❄️",
+        "100% Happiness Unlocked! 🌟💖"
+      ];
+      let smileBoostIdx = 0;
+      if (instantSmileBtn) {
+        instantSmileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sound.playSparkleChime();
+          const r = instantSmileBtn.getBoundingClientRect();
+          particles.spawnMiniBurst(r.left + r.width / 2, r.top + r.height / 2, 26, true);
+          spawnSingleBalloon();
+          const msg = smileBoostNotes[smileBoostIdx % smileBoostNotes.length];
+          smileBoostIdx++;
+          spawnComicPopup(msg, r.left + r.width / 2 - 60, r.top - 15);
+        });
+      }
+
+      // Unseal Confession Letter Envelope Gate
+      const envelopeGate = document.getElementById('envelope-gate');
+      const unsealLetterBtn = document.getElementById('unseal-letter-btn');
+      const fullLetterChapters = document.getElementById('full-letter-chapters');
+      if (unsealLetterBtn && envelopeGate && fullLetterChapters) {
+        unsealLetterBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sound.playSparkleChime();
+          const r = unsealLetterBtn.getBoundingClientRect();
+          particles.spawnMiniBurst(r.left + r.width / 2, r.top, 24, true);
+          envelopeGate.classList.add('hidden');
+          fullLetterChapters.classList.remove('hidden');
+        });
+      }
+
+      // 6 Interactive "Tap to Pop" Fizz Bubble Cards
+      const bubbleCards = document.querySelectorAll('.fizz-bubble-card');
+      const poppedCountLabel = document.getElementById('popped-count-label');
+      let poppedCount = 0;
+      bubbleCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = card.getBoundingClientRect();
+          if (!card.classList.contains('popped')) {
+            card.classList.add('popped');
+            poppedCount++;
+            if (poppedCountLabel) poppedCountLabel.textContent = poppedCount;
+            const statusBadge = card.querySelector('.bubble-status');
+            const secretEl = card.querySelector('.bubble-secret');
+            if (statusBadge) {
+              statusBadge.textContent = 'Popped! ✨';
+              statusBadge.className = 'bubble-status text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+            }
+            if (secretEl) {
+              secretEl.textContent = card.getAttribute('data-note') || '';
+              secretEl.classList.remove('hidden');
+            }
+            sound.playSparkleChime();
+            particles.spawnMiniBurst(r.left + r.width / 2, r.top + r.height / 2, 16, true);
+          } else {
+            sound.playSparkleChime();
+            particles.spawnMiniBurst(r.left + r.width / 2, r.top + r.height / 2, 8, false);
+          }
+        });
+      });
+
+      // Pick a Vibe Reaction & Copy Reply to Clipboard
+      const vibeChoiceBtns = document.querySelectorAll('.vibe-choice-btn');
+      const replyCopiedBox = document.getElementById('reply-copied-box');
+      const copiedReplyPreview = document.getElementById('copied-reply-preview');
+      vibeChoiceBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const replyText = btn.getAttribute('data-reply') || '';
+          const r = btn.getBoundingClientRect();
+          sound.playSparkleChime();
+          particles.spawnMiniBurst(r.left + r.width / 2, r.top, 16, true);
+
+          // Copy text safely using fallback textarea + execCommand for iframe compatibility
+          const tempInput = document.createElement('textarea');
+          tempInput.value = replyText;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+          } catch (err) {}
+          document.body.removeChild(tempInput);
+
+          if (replyCopiedBox && copiedReplyPreview) {
+            copiedReplyPreview.textContent = `"${replyText}"`;
+            replyCopiedBox.classList.remove('hidden');
+          }
+        });
+      });
+
+      // Interactive Birthday Happiness Slider
+      const happinessSlider = document.getElementById('happiness-slider');
+      const happinessReadout = document.getElementById('happiness-readout');
+      if (happinessSlider && happinessReadout) {
+        happinessSlider.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          if (val < 30) {
+            happinessReadout.textContent = `🫧 Level ${val}: Cozy Smiles & Chilled White Monster Vibes!`;
+          } else if (val < 70) {
+            happinessReadout.textContent = `🌸 Level ${val}: Pure Good Energy & Zero Stress All Year!`;
+          } else if (val < 95) {
+            happinessReadout.textContent = `✨ Level ${val}: Main Character Glow & Unlimited Smiles!`;
+          } else {
+            happinessReadout.textContent = `👑 Level MAX (${val}%): Ultimate Birthday Queen + Infinite White Monsters! 🤍🥤`;
+            const r = happinessSlider.getBoundingClientRect();
+            particles.spawnMiniBurst(r.left + r.width * 0.9, r.top, 10, true);
+          }
+        });
+      }
+
+      // Interactive Starry Night Heart Constellation Canvas
+      const starCanvas = document.getElementById('constellation-canvas');
+      const starsLitCountEl = document.getElementById('stars-lit-count');
+      const constellationSecretBanner = document.getElementById('constellation-secret-banner');
+      if (starCanvas) {
+        const sCtx = starCanvas.getContext('2d');
+        // Proper continuous clockwise heart outline coordinates (normalized 0..1)
+        const heartNodes = [
+          { nx: 0.50, ny: 0.30, lit: false }, // 0: Top center dip
+          { nx: 0.64, ny: 0.17, lit: false }, // 1: Upper-right lobe peak
+          { nx: 0.79, ny: 0.31, lit: false }, // 2: Far-right curve
+          { nx: 0.71, ny: 0.54, lit: false }, // 3: Lower-right taper
+          { nx: 0.50, ny: 0.78, lit: false }, // 4: Bottom sharp heart tip
+          { nx: 0.29, ny: 0.54, lit: false }, // 5: Lower-left taper
+          { nx: 0.21, ny: 0.31, lit: false }, // 6: Far-left curve
+          { nx: 0.36, ny: 0.17, lit: false }  // 7: Upper-left lobe peak
+        ];
+        const bgStars = Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 1.4 + 0.5,
+          phase: Math.random() * Math.PI * 2
+        }));
+        let shootingStar = null;
+
+        function resizeStarCanvas() {
+          const rect = starCanvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          starCanvas.width = rect.width * dpr;
+          starCanvas.height = rect.height * dpr;
+          sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeStarCanvas();
+        window.addEventListener('resize', resizeStarCanvas);
+
+        function renderConstellation(time) {
+          const w = starCanvas.clientWidth;
+          const h = starCanvas.clientHeight;
+          if (w > 0 && h > 0) {
+            sCtx.clearRect(0, 0, w, h);
+
+            // Twinkling background stars
+            bgStars.forEach((st) => {
+              const alpha = 0.35 + 0.45 * Math.sin(time * 0.003 + st.phase);
+              sCtx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+              sCtx.beginPath();
+              sCtx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+              sCtx.fill();
+            });
+
+            // Occasional shooting star
+            if (!shootingStar && Math.random() < 0.008) {
+              shootingStar = { x: Math.random() * w * 0.6, y: Math.random() * h * 0.3, vx: 5.5, vy: 2.6, life: 1 };
+            }
+            if (shootingStar) {
+              sCtx.save();
+              sCtx.strokeStyle = `rgba(186, 230, 253, ${shootingStar.life})`;
+              sCtx.lineWidth = 2;
+              sCtx.beginPath();
+              sCtx.moveTo(shootingStar.x, shootingStar.y);
+              sCtx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
+              sCtx.stroke();
+              sCtx.restore();
+              shootingStar.x += shootingStar.vx;
+              shootingStar.y += shootingStar.vy;
+              shootingStar.life -= 0.03;
+              if (shootingStar.life <= 0) shootingStar = null;
+            }
+
+            // Connect consecutive lit heart stars
+            sCtx.strokeStyle = 'rgba(244, 114, 182, 0.85)';
+            sCtx.lineWidth = 2.5;
+            for (let i = 0; i < heartNodes.length; i++) {
+              const curr = heartNodes[i];
+              const next = heartNodes[(i + 1) % heartNodes.length];
+              if (curr.lit && next.lit) {
+                sCtx.beginPath();
+                sCtx.moveTo(curr.nx * w, curr.ny * h);
+                sCtx.lineTo(next.nx * w, next.ny * h);
+                sCtx.stroke();
+              }
+            }
+
+            // Center glowing name "Pravallika" once at least 4 stars are lit
+            const litTotal = heartNodes.filter((n) => n.lit).length;
+            if (litTotal >= 4) {
+              sCtx.save();
+              sCtx.font = "700 19px 'Fredoka', sans-serif";
+              sCtx.textAlign = 'center';
+              sCtx.fillStyle = `rgba(253, 242, 248, ${Math.min(1, (litTotal - 3) * 0.25)})`;
+              sCtx.shadowColor = '#f472b6';
+              sCtx.shadowBlur = 12;
+              sCtx.fillText('Pravallika 🤍', w * 0.5, h * 0.46);
+              sCtx.restore();
+            }
+
+            // Draw interactive star nodes
+            heartNodes.forEach((node) => {
+              const x = node.nx * w;
+              const y = node.ny * h;
+              const pulse = 1 + 0.18 * Math.sin(time * 0.005);
+              sCtx.save();
+              sCtx.beginPath();
+              sCtx.arc(x, y, (node.lit ? 9 : 7) * pulse, 0, Math.PI * 2);
+              sCtx.fillStyle = node.lit ? 'rgba(244, 114, 182, 0.35)' : 'rgba(125, 211, 252, 0.25)';
+              sCtx.fill();
+
+              sCtx.beginPath();
+              sCtx.arc(x, y, node.lit ? 4.5 : 3.5, 0, Math.PI * 2);
+              sCtx.fillStyle = node.lit ? '#fbcfe8' : '#ffffff';
+              sCtx.fill();
+              sCtx.restore();
+            });
+          }
+          requestAnimationFrame(renderConstellation);
+        }
+        requestAnimationFrame(renderConstellation);
+
+        starCanvas.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const rect = starCanvas.getBoundingClientRect();
+          // Always light the next sequential unlit star around the heart so the heart draws in exact order!
+          const nextUnlit = heartNodes.find((n) => !n.lit);
+          if (nextUnlit) {
+            nextUnlit.lit = true;
+            const starScreenX = rect.left + nextUnlit.nx * rect.width;
+            const starScreenY = rect.top + nextUnlit.ny * rect.height;
+
+            sound.playSparkleChime();
+            particles.spawnMiniBurst(starScreenX, starScreenY, 16, true);
+            const litCount = heartNodes.filter((n) => n.lit).length;
+            if (starsLitCountEl) starsLitCountEl.textContent = litCount;
+            if (litCount === heartNodes.length && constellationSecretBanner) {
+              constellationSecretBanner.classList.remove('hidden');
+              particles.spawnCelebrationBoom(rect.left + rect.width * 0.5, rect.top + rect.height * 0.45);
+            }
+          }
+        });
+      }
+
+      // Sound Toggle
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sound.enabled = !sound.enabled;
+          if (soundIcon) soundIcon.textContent = sound.enabled ? '🔊' : '🔇';
+          if (soundLabel) soundLabel.textContent = sound.enabled ? 'Sound On' : 'Muted';
+          if (sound.enabled) sound.playSparkleChime();
+        });
+      }
+
+      // =========================================================================
+      // SIDE MINI WHITE MONSTER POP-IN: Appears after 2s idle, opens with fizz sound, hides in 1s!
+      // =========================================================================
+      const sideMonsterWidget = document.getElementById('side-monster-widget');
+      let idleTimer = null;
+      let autoHideMonsterTimer = null;
+      let isSideMonsterShowing = false;
+
+      function triggerSideMonsterPeek() {
+        if (!sideMonsterWidget || isSideMonsterShowing) return;
+        isSideMonsterShowing = true;
+
+        sideMonsterWidget.classList.add('monster-peek-active');
+        sound.playQuickCanOpen();
+        if (navigator.vibrate) navigator.vibrate(25);
+
+        const r = sideMonsterWidget.getBoundingClientRect();
+        particles.spawnMiniBurst(r.left + 34, r.top + 35, 16, true);
+        spawnComicPopup("Kssshhh! 🥤", r.left + 10, r.top + 10);
+
+        // Automatically slide back away after exactly 1 second
+        if (autoHideMonsterTimer) clearTimeout(autoHideMonsterTimer);
+        autoHideMonsterTimer = setTimeout(() => {
+          hideSideMonsterPeek();
+        }, 1000);
+      }
+
+      function hideSideMonsterPeek() {
+        if (!sideMonsterWidget) return;
+        isSideMonsterShowing = false;
+        sideMonsterWidget.classList.remove('monster-peek-active');
+        if (autoHideMonsterTimer) {
+          clearTimeout(autoHideMonsterTimer);
+          autoHideMonsterTimer = null;
+        }
+      }
+
+      function resetIdleMonsterTimer() {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(triggerSideMonsterPeek, 2000);
+      }
+
+      // Listen to scroll, touch, pointer, wheel & keyboard movements to detect 2s stillness
+      ['scroll', 'touchstart', 'touchmove', 'pointermove', 'pointerdown', 'wheel', 'keydown'].forEach((evtName) => {
+        window.addEventListener(evtName, resetIdleMonsterTimer, { passive: true });
+      });
+
+      // Start the initial 2-second stillness timer right after load
+      idleTimer = setTimeout(triggerSideMonsterPeek, 2000);
+
+      // Tap Anywhere on Screen for Cute Sparkle & Bubble Trail
+      document.body.addEventListener('click', (e) => {
+        if (
+          e.target.closest('button') ||
+          e.target.closest('#can-wrapper') ||
+          e.target.closest('#buddy-ice') ||
+          e.target.closest('#buddy-star') ||
+          e.target.closest('#side-monster-widget')
+        ) {
+          return;
+        }
+        particles.spawnMiniBurst(e.clientX, e.clientY, 10, true);
+      });
+
+      // Replay Shake & Pop
+      if (replayBtn) {
+        replayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isPopped = false;
+          shakeCount = 0;
+          particles.isCelebrating = false;
+          if (balloonInterval) clearInterval(balloonInterval);
+          hideSideMonsterPeek();
+
+          document.body.classList.remove('celebration-mode');
+          canSvg.classList.remove('tab-opened');
+          canWrapper.classList.remove('can-pop-jump');
+          canWrapper.classList.add('can-idle-bob');
+          setKawaiiFace(0);
+          speechText.textContent = cuteSpeeches[0];
+
+          birthdayHeader.classList.remove('visible');
+          wishSection.classList.remove('visible');
+          confessionSection.classList.remove('visible');
+
+          // Reset envelope gate
+          if (envelopeGate && fullLetterChapters) {
+            envelopeGate.classList.remove('hidden');
+            fullLetterChapters.classList.add('hidden');
+          }
+
+          fizzProgressBar.style.width = '0%';
+          fizzCounterLabel.textContent = `0 / ${MAX_SHAKES} Shakes`;
+          tapHelperBtn.textContent = "Tap Can to Shake! 🥤✨";
+          tapHelperBtn.classList.remove('from-pink-400', 'to-rose-500');
+          tapHelperBtn.classList.add('from-sky-400', 'to-blue-500');
+
+          shakeControls.classList.remove('hidden');
+          setTimeout(() => {
+            shakeControls.style.opacity = '1';
+            shakeControls.style.transform = 'scale(1)';
+          }, 30);
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
